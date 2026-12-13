@@ -1,0 +1,15 @@
+on:
+  schedule:
+    - cron: '0 12 */4 * *' # Corre cada 4 días a las 12:00 UTC
+  workflow_dispatch: # Permite correrlo manualmente desde GitHub para probar
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase REST API
+        run: |
+          curl -s -o /dev/null -w "%{http_code}" \
+            -H "apikey: ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            "https://sfsqikivonxtevwslgog.supabase.co/rest/v1/"
